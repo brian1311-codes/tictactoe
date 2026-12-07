@@ -19,10 +19,43 @@ const Gameboard = (() => {
         isBoardFull: function(){
             return board.every(item => item !== "");
 
-        }
+        },
+
+        
+        
         
     };
+
+    
+
+    
 })();
+
+function Player(name , mark){
+        return {
+            name,
+            mark,
+
+            getPlayerInfo: function(){
+                return `${name} uses ${mark}`
+            }
+        };
+        
+    };
+
+const GameController = (() => {
+    const player1 = Player("Player 1", "X");
+    const player2 = Player("Player 2", "O");
+    let activePlayer = player1;
+    let isValidMove = false;
+
+    if(!isValidMove){
+        activePlayer = player2
+    }
+})();
+
+// const player1 = Player("Player 1", "X");
+// console.log(player1.getPlayerInfo());
 
 let myBoard = Gameboard.getBoard();
 console.log(myBoard);
@@ -33,3 +66,4 @@ console.log(Gameboard.placeMark(9, "X"));
 
 console.log(Gameboard);
 console.log(myBoard);
+
