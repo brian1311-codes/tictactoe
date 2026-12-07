@@ -1,6 +1,10 @@
 const Gameboard = (() => {
 
-    const board = ["", "", "", "", "", "", "", "", ""];
+    const board = [
+        "", "", "", 
+        "", "", "", 
+        "", "", ""
+    ];
 
 
     return{
@@ -47,22 +51,50 @@ const GameController = (() => {
     const player1 = Player("Player 1", "X");
     const player2 = Player("Player 2", "O");
     let activePlayer = player1;
-    let isValidMove = false;
 
-    if(!isValidMove){
-        activePlayer = player2
+    return{
+        playTurn : function(index){
+        const success = Gameboard.placeMark(index, activePlayer.mark);
+
+            if(success){
+                if(activePlayer === player1){
+                    activePlayer = player2
+                } else {
+                    activePlayer = player1;
+                }
+            }
+        },
+        getActivePlayer : function(){
+            return activePlayer;
+        }
+
     }
+
+
 })();
 
 // const player1 = Player("Player 1", "X");
 // console.log(player1.getPlayerInfo());
 
+GameController.playTurn(0);
+console.log(GameController.getActivePlayer().name);
+
+GameController.playTurn(4);
+console.log(GameController.getActivePlayer().name);
+
+GameController.playTurn(5);
+console.log(GameController.getActivePlayer().name);
+
+GameController.playTurn(10);
+console.log(GameController.getActivePlayer().name);
+
+
+
+
+
 let myBoard = Gameboard.getBoard();
-console.log(myBoard);
-console.log(Gameboard.placeMark(0, "X"));
-console.log(Gameboard.placeMark(0, "O"));
-console.log(Gameboard.placeMark(4, "O"));
-console.log(Gameboard.placeMark(9, "X"));
+
+
 
 console.log(Gameboard);
 console.log(myBoard);
