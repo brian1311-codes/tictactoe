@@ -52,6 +52,17 @@ const GameController = (() => {
     const player2 = Player("Player 2", "O");
     let activePlayer = player1;
 
+    const winningCombinations = [
+        [0, 1, 2],
+        [3, 4, 5],
+        [6, 7, 8],
+        [0, 3, 6],
+        [1, 4, 7],
+        [2, 5, 8],
+        [0, 4, 8],
+        [2, 4, 6]
+    ];
+
     return{
         playTurn : function(index){
         const success = Gameboard.placeMark(index, activePlayer.mark);
@@ -66,6 +77,9 @@ const GameController = (() => {
         },
         getActivePlayer : function(){
             return activePlayer;
+        },
+        checkWinner : function(){
+            const board = Gameboard.getBoard();
         }
 
     }
