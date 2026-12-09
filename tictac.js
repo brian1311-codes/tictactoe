@@ -80,6 +80,12 @@ const GameController = (() => {
         },
         checkWinner : function(){
             const board = Gameboard.getBoard();
+
+            return winningCombinations.some(combination => {
+                if(combination === winningCombinations[index]){
+                    
+                }
+            })
         }
 
     }
