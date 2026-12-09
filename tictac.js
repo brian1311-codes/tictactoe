@@ -82,10 +82,8 @@ const GameController = (() => {
             const board = Gameboard.getBoard();
 
             return winningCombinations.some(combination => {
-                if(combination === winningCombinations[index]){
-                    
-                }
-            })
+                combination.every(index => board[index] === activePlayer.mark);
+            });
         }
 
     }
