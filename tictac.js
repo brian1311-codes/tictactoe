@@ -51,6 +51,7 @@ const GameController = (() => {
     const player1 = Player("Player 1", "X");
     const player2 = Player("Player 2", "O");
     let activePlayer = player1;
+    const currentPlayer = activePlayer;
 
     const winningCombinations = [
         [0, 1, 2],
@@ -74,15 +75,23 @@ const GameController = (() => {
                     activePlayer = player1;
                 }
             }
+
+            if(GameController.checkWinner(player)){
+                return success;
+            }
         },
         getActivePlayer : function(){
             return activePlayer;
         },
-        checkWinner : function(){
+        checkWinner : function(player){
             const board = Gameboard.getBoard();
 
             return winningCombinations.some(combination => {
-                combination.every(index => board[index] === activePlayer.mark);
+                return combination.every(index => board[index] === player.mark);
+
+                if(combination){
+                    console.log("Player 1 WON")
+                } 
             });
         }
 
@@ -100,7 +109,13 @@ console.log(GameController.getActivePlayer().name);
 GameController.playTurn(4);
 console.log(GameController.getActivePlayer().name);
 
+GameController.playTurn(1);
+console.log(GameController.getActivePlayer().name);
+
 GameController.playTurn(5);
+console.log(GameController.getActivePlayer().name);
+
+GameController.playTurn(2);
 console.log(GameController.getActivePlayer().name);
 
 GameController.playTurn(10);
